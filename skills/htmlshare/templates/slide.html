@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Slide Title</title>
+<style>
+  /* === html-share slide template ==================================
+     RULES:
+     - Fixed canvas: each <section class="slide"> is 1280 x 720 px.
+       The host scales the body to fit any viewport.
+     - body width must equal 1280px.
+     - No <script>, no event handlers, no external <link>/CSS.
+     - Images must be https:// URLs.
+     ================================================================ */
+  :root {
+    --slide-w: 1280px;
+    --slide-h: 720px;
+    --bg: #0b1020;
+    --bg-soft: #111935;
+    --fg: #e2e8f0;
+    --fg-muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-2: #a78bfa;
+    --good: #34d399;
+    --warn: #fbbf24;
+  }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: -apple-system, "Hiragino Kaku Gothic ProN", "Yu Gothic", system-ui, sans-serif; }
+  body { width: var(--slide-w); }
+  article.slides { display: block; }
+  section.slide {
+    width: var(--slide-w);
+    height: var(--slide-h);
+    box-sizing: border-box;
+    padding: 64px 88px;
+    display: flex; flex-direction: column; justify-content: center; gap: 18px;
+    position: relative; overflow: hidden;
+  }
+  section.slide::after {
+    content: attr(data-page); position: absolute; bottom: 28px; right: 36px;
+    color: var(--fg-muted); font-size: 13px; letter-spacing: 0.1em;
+  }
+  section.cover {
+    background:
+      radial-gradient(900px 520px at 18% 12%, rgba(56,189,248,0.28), transparent 60%),
+      radial-gradient(800px 440px at 88% 90%, rgba(167,139,250,0.22), transparent 60%),
+      var(--bg);
+  }
+  section.cover h1 {
+    font-size: 80px; line-height: 1.06; margin: 0;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  section.cover .lede { color: var(--fg-muted); font-size: 22px; max-width: 60ch; }
+  section.cover .meta { color: var(--fg-muted); font-size: 16px; letter-spacing: 0.06em; }
+  section h2 { font-size: 48px; margin: 0 0 4px; color: var(--fg); }
+  section h2 .accent { color: var(--accent); }
+  section .lead { color: var(--fg-muted); font-size: 20px; max-width: 70ch; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card { background: var(--bg-soft); border: 1px solid rgba(255,255,255,0.07); border-radius: 18px; padding: 22px 26px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+  .card .kpi { font-size: 52px; font-weight: 700; color: var(--accent); }
+  .card .label { color: var(--fg-muted); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; }
+  .card p { color: var(--fg); margin: 8px 0 0; line-height: 1.5; font-size: 17px; }
+  ul.bullets { list-style: none; padding: 0; margin: 0; }
+  ul.bullets li { padding: 16px 0; border-bottom: 1px dashed rgba(255,255,255,0.1); font-size: 22px; }
+  ul.bullets li::before { content: "▸ "; color: var(--accent); margin-right: 0.4em; }
+  .pill { display: inline-block; padding: 4px 14px; border-radius: 999px; font-size: 14px; border: 1px solid rgba(255,255,255,0.18); color: var(--fg); margin-right: 8px; }
+  .pill.good { background: rgba(52,211,153,0.12); color: var(--good); border-color: rgba(52,211,153,0.35); }
+  .pill.warn { background: rgba(251,191,36,0.12); color: var(--warn); border-color: rgba(251,191,36,0.35); }
+  table { width: 100%; border-collapse: collapse; font-size: 18px; }
+  th, td { text-align: left; padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  th { color: var(--fg-muted); font-weight: 500; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<article class="slides" data-slides-version="1">
+
+  <section class="slide cover" data-page="1">
+    <div class="meta">プロジェクト / セクション · 日付</div>
+    <h1>スライドのタイトル<br>サブタイトル</h1>
+    <div class="lede">表紙の説明文。スライドは 1 ファイルの HTML で完結します。</div>
+  </section>
+
+  <section class="slide" data-page="2">
+    <h2>セクション <span class="accent">タイトル</span></h2>
+    <p class="lead">このスライドの要点を 1 行で説明する。</p>
+    <ul class="bullets">
+      <li>要点 A</li>
+      <li>要点 B</li>
+      <li>要点 C</li>
+    </ul>
+  </section>
+
+  <section class="slide" data-page="3">
+    <h2>指標</h2>
+    <div class="grid">
+      <div class="card"><div class="label">METRIC A</div><div class="kpi">120</div><p>説明文</p></div>
+      <div class="card"><div class="label">METRIC B</div><div class="kpi">95%</div><p>説明文</p></div>
+      <div class="card"><div class="label">METRIC C</div><div class="kpi">+12</div><p>説明文</p></div>
+    </div>
+  </section>
+
+  <section class="slide" data-page="4">
+    <h2>テーブル</h2>
+    <table>
+      <thead><tr><th>項目</th><th>担当</th><th>状態</th></tr></thead>
+      <tbody>
+        <tr><td>A</td><td>Platform</td><td><span class="pill good">DONE</span></td></tr>
+        <tr><td>B</td><td>DevTools</td><td><span class="pill warn">WIP</span></td></tr>
+        <tr><td>C</td><td>Product</td><td><span class="pill">Planned</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+</article>
+</body>
+</html>
