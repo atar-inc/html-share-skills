@@ -9,7 +9,8 @@ skills/htmlshare/
 ├── SKILL.md                  # skill instructions consumed by the agent runtime
 ├── templates/
 │   ├── document.html         # rich starter for general HTML reports
-│   └── slide.html            # 1280x720 fixed-canvas slide deck
+│   ├── slide.html            # 1280x720 fixed-canvas slide deck
+│   └── markdown.md           # starter for a standalone .md or an AI sidecar
 └── README.md                 # this file
 ```
 

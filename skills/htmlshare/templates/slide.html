@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Slide Title</title>
+<!-- hosted image: `htmlshare push ./img.png /path/img.png`, then copy the printed `embed url:` into <img src="https://<your-host>/view/asset/ID" alt="..."> -->
 <style>
   /* === html-share slide template ==================================
      CANVAS RULES (must follow):
@@ -10,7 +11,8 @@
      - body width must equal 1280px. The host scales to fit viewport.
      SANITIZER RULES:
      - No <script>, no event handlers, no external <link>/CSS.
-     - Images must be https:// URLs.
+     - Images: <img src> = a hosted /view/asset/<id> URL or any https:// URL.
+       No data: URIs. Inline <svg> is stripped (use SVG as an <img> instead).
      ================================================================ */
 
   /* --- canvas (keep) --- */
